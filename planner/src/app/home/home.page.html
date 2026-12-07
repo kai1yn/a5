@@ -1,6 +1,80 @@
 <ion-content>
+
   <div class="home-container">
-    <h1>My Planner</h1>
-    <p>Start of my planner!</p>
+
+    <div class="welcome-section">
+      <h1>My Planner ⋆.˚໑ ݁༝ ۫ ׅ</h1>
+      <h2>Let's get things done!</h2>
+      <p>{{ today }}</p>
+
+      <!-- POINTS DISPLAY -->
+      <div class="points-display">
+        <span>⋆.˚</span>
+        <strong>{{ points }}</strong> points
+      </div>
+    </div>
+
+    <div class="todo-card">
+
+      <div class="todo-header">
+        <h2>Today's to-do list</h2>
+        <span class="task-count">
+          {{ completedTasks }} / {{ tasks.length }} done
+        </span>
+      </div>
+
+      <div class="progress-background">
+        <div
+          class="progress-fill"
+          [style.width.%]="progress">
+        </div>
+      </div>
+
+      <div class="task-list">
+
+        <div class="task-item" *ngFor="let task of tasks">
+
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleTask(task, $event)"
+            [attr.aria-label]="'Complete ' + task.title">
+
+          <span
+            class="task-title"
+            [class.completed]="task.completed">
+            {{ task.title }}
+          </span>
+
+          <button
+            class="delete-button"
+            (click)="deleteTask(task.id)">
+            ×
+          </button>
+
+        </div>
+
+        <p class="empty-message" *ngIf="tasks.length === 0">
+          No tasks! Yay (˶>⩊<˶)
+        </p>
+
+      </div>
+
+      <form class="add-task-form" (ngSubmit)="addTask()">
+
+        <input
+          type="text"
+          placeholder="Add a new task..."
+          [(ngModel)]="newTask"
+          name="newTask"
+          aria-label="New task">
+
+        <button type="submit">+</button>
+
+      </form>
+
+    </div>
+
   </div>
+
 </ion-content>
