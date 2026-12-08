@@ -46,4 +46,13 @@ export class PointsService {
 
     return true;
   }
+  async refreshPoints() {
+  await this.initializeStorage();
+
+  const savedPoints = await this.storage.get('plannerPoints');
+
+  if (savedPoints !== null) {
+    this.points = savedPoints;
+  }
+}
 }

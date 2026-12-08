@@ -10,4 +10,8 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'sticker-shop',
+    loadComponent: () => import('./sticker-shop/sticker-shop.page').then((m) => m.StickerShopPage),
+  },
 ];

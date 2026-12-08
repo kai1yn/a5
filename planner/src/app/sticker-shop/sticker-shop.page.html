@@ -1,0 +1,53 @@
+<ion-content>
+
+  <div class="shop-container">
+
+    <div class="shop-header">
+      <h1>Sticker Shop ♡</h1>
+      <p>Little rewards for getting things done!</p>
+
+      <div class="points-display">
+        <span>⋆.˚</span>
+        <strong>{{ pointsService.points }}</strong> points
+      </div>
+    </div>
+
+    <div class="shop-message" *ngIf="message">
+      {{ message }}
+    </div>
+
+    <div class="sticker-grid">
+
+      <div class="sticker-card" *ngFor="let sticker of stickers">
+
+        <div class="sticker-image">
+          <img [src]="sticker.image" [alt]="sticker.name">
+        </div>
+
+        <h3>{{ sticker.name }}</h3>
+
+        <p class="sticker-category">
+          {{ sticker.category }}
+        </p>
+
+        <div class="sticker-price">
+          ♡ {{ sticker.price }} points
+        </div>
+
+        <button
+          class="buy-button"
+          [class.owned]="isOwned(sticker.id)"
+          [disabled]="isOwned(sticker.id)"
+          (click)="buySticker(sticker)">
+
+          {{ isOwned(sticker.id) ? 'Purchased ✓' : 'Buy Sticker' }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

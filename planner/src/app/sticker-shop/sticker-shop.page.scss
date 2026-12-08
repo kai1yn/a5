@@ -1,0 +1,156 @@
+ion-content {
+  --background: #F1F2EB;
+  --padding-bottom: 110px;
+}
+
+.shop-container {
+  padding: 35px 28px 50px;
+  max-width: 850px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+// HEADER
+
+.shop-header {
+  text-align: center;
+  margin-bottom: 35px;
+
+  h1 {
+    color: #566246;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: #74766D;
+    font-size: 15px;
+    margin: 0;
+  }
+}
+
+// POINTS DISPLAY
+
+.points-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #EBCAD0;
+  color: #57495C;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(87, 73, 92, 0.08);
+}
+
+// MESSAGE
+
+.shop-message {
+  text-align: center;
+  color: #566246;
+  background: #E5EDE1;
+  padding: 15px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+// STICKER GRID
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+// STICKER CARD
+
+.sticker-card {
+  background: #FFFFFF;
+  border: 2px solid #F0DDE1;
+  border-radius: 24px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(74, 74, 72, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(74, 74, 72, 0.10);
+  }
+
+  h3 {
+    color: #566246;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 12px 0 5px;
+  }
+}
+
+// STICKER IMAGE
+
+.sticker-image {
+  background: #FCECEF;
+  border-radius: 19px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 68px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+}
+
+// CATEGORY
+
+.sticker-category {
+  color: #99958F;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+// PRICE
+
+.sticker-price {
+  color: #98788A;
+  font-size: 14px;
+  margin: 14px 0;
+  font-weight: 600;
+}
+
+// BUY BUTTON
+
+.buy-button {
+  background: #A4C2A5;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 8px;
+  width: 100%;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #8EAD91;
+    transform: scale(1.03);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &.owned {
+    background: #EBCAD0;
+    color: #57495C;
+    cursor: default;
+  }
+}
