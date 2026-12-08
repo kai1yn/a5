@@ -1,7 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent } from '@ionic/angular';
+import { Storage } from '@ionic/storage-angular';
+
+import { PointsService } from '../services/points';
 
 interface Task {
   id: number;
@@ -21,14 +24,43 @@ interface Task {
     IonContent
   ]
 })
-export class HomePage {
+export class HomePage implements OnInit {
 
   newTask: string = '';
-
   tasks: Task[] = [];
 
-  points: number = 0;
-  pointsPerTask: number = 10;
+  constructor(
+  private storage: Storage,
+  public pointsService: PointsService,
+  private cdr: ChangeDetectorRef
+) {}
+
+  // Keep compatibility with your existing HTML ({{ points }})
+  get points(): number {
+    return this.pointsService.points;
+  }
+
+async ngOnInit() {
+  await this.pointsService.initializeStorage();
+  await this.loadTasks();
+
+  this.cdr.detectChanges();
+}
+async loadTasks() {
+  const savedTasks = await this.storage.get('plannerTasks');
+
+  if (savedTasks !== null) {
+    this.tasks = savedTasks;
+  }
+
+  this.cdr.detectChanges();
+}
+
+async saveTasks() {
+  await this.pointsService.initializeStorage();
+
+  await this.storage.set('plannerTasks', this.tasks);
+}
 
   get completedTasks(): number {
     return this.tasks.filter(task => task.completed).length;
@@ -48,7 +80,7 @@ export class HomePage {
     });
   }
 
-  addTask() {
+  async addTask() {
     const title = this.newTask.trim();
 
     if (!title) return;
@@ -61,21 +93,27 @@ export class HomePage {
     });
 
     this.newTask = '';
+
+    await this.saveTasks();
   }
 
-  toggleTask(task: Task, event: Event) {
+  async toggleTask(task: Task, event: Event) {
     const checkbox = event.target as HTMLInputElement;
 
     task.completed = checkbox.checked;
 
     if (task.completed && !task.rewardClaimed) {
-      this.points += this.pointsPerTask;
+      await this.pointsService.awardPoints();
       task.rewardClaimed = true;
     }
+
+    await this.saveTasks();
   }
 
-  deleteTask(id: number) {
+  async deleteTask(id: number) {
     this.tasks = this.tasks.filter(task => task.id !== id);
+
+    await this.saveTasks();
   }
 
 }
