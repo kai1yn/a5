@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonContent } from '@ionic/angular';
+import { IonContent, ToastController } from '@ionic/angular';
 import { Storage } from '@ionic/storage-angular';
 import { PointsService } from '../services/points';
 
@@ -29,39 +29,69 @@ export class StickerShopPage implements OnInit {
     id: 1,
     name: 'Mr. Drool',
     image: 'assets/stickers/sticker1.png',
-    price: 30,
-    category: 'Hamster'
+    category: 'Hamster',
+    price: 30
   },
   {
     id: 2,
     name: 'Mr. Mischief',
     image: 'assets/stickers/sticker2.png',
-    price: 30,
-    category: 'Hamster'
+    category: 'Hamster',
+    price: 30
   },
   {
     id: 3,
     name: 'Mr. Cheeky',
     image: 'assets/stickers/sticker3.png',
-    price: 20,
-    category: 'Hamster'
+    category: 'Hamster',
+    price: 30
   },
   {
     id: 4,
     name: 'Mr. Heart',
     image: 'assets/stickers/sticker4.png',
-    price: 25,
-    category: 'Hamster'
+    category: 'Hamster',
+    price: 30
+  },
+  {
+    id: 5,
+    name: 'Ms. Silly',
+    image: 'assets/stickers/calico1.png',
+    category: 'Calico',
+    price: 30
+  },
+  {
+    id: 6,
+    name: 'Ms. Silly',
+    image: 'assets/stickers/calico2.png',
+    category: 'Calico',
+    price: 30
+  },
+  {
+    id: 7,
+    name: 'Ms. Silly',
+    image: 'assets/stickers/calico3.png',
+    category: 'Calico',
+    price: 30
+  },
+  {
+    id: 8,
+    name: 'Ms. Silly',
+    image: 'assets/stickers/calico4.png',
+    category: 'Calico' ,
+    price: 30 
   }
 ];
 
   ownedStickers: number[] = [];
   message: string = '';
 
-  constructor(
-    public pointsService: PointsService,
-    private storage: Storage
-  ) {}
+constructor(
+  public pointsService: PointsService,
+  private storage: Storage,
+  private cdr: ChangeDetectorRef,
+  private toastController: ToastController
+) {}
 
   async ngOnInit() {
   await this.pointsService.initializeStorage();
@@ -74,8 +104,19 @@ export class StickerShopPage implements OnInit {
 }
 async ionViewWillEnter() {
   await this.pointsService.refreshPoints();
-}
 
+  this.cdr.detectChanges();
+}
+async showToast(message: string) {
+  const toast = await this.toastController.create({
+    message: message,
+    duration: 2500,
+    position: 'bottom',
+    cssClass: 'custom-toast'
+  });
+
+  await toast.present();
+}
   async buySticker(sticker: Sticker) {
 
     if (this.ownedStickers.includes(sticker.id)) {
@@ -85,7 +126,7 @@ async ionViewWillEnter() {
     const purchased = await this.pointsService.spendPoints(sticker.price);
 
     if (!purchased) {
-      this.message = 'Not enough points! Complete more tasks to earn points ♡';
+      await this.showToast('Not enough points! Complete more tasks to earn points ♡');
       return;
     }
 
@@ -93,7 +134,7 @@ async ionViewWillEnter() {
 
     await this.storage.set('ownedStickers', this.ownedStickers);
 
-    this.message = `You bought ${sticker.name}! ♡`;
+    await this.showToast(`You bought ${sticker.name}! ♡`);
   }
 
   isOwned(id: number): boolean {

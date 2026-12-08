@@ -153,4 +153,12 @@ ion-content {
     color: #57495C;
     cursor: default;
   }
+  .custom-toast {
+  --background: #A4C2A5;
+  --color: #566246;
+  --border-radius: 18px;
+  --button-color: #566246;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+}
 }

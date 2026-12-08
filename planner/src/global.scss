@@ -75,3 +75,12 @@ ion-button {
 ion-card {
   font-family: 'Fredoka', sans-serif;
 }
+
+ion-toast.custom-toast {
+  --background: #EBCAD0 !important;
+  --color: #566246 !important;
+  --border-radius: 18px;
+  --button-color: #566246;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+}
