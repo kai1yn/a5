@@ -1,13 +1,91 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>sticker-book</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">sticker-book</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="book-container">
+
+    <!-- HEADER -->
+    <div class="book-header">
+      <h1>My Sticker Book</h1>
+      <p>Go to the store to collect them all!</p>
+
+      <div class="collection-count">
+        ݁ ˖Ი𐑼⋆ {{ myStickers.length }} / {{ stickers.length }} collected
+      </div>
+    </div>
+
+    <!-- SCRAPBOOK -->
+    <div class="sticker-book">
+
+      <div class="book-title">
+        <span>My Collection</span>
+        <span>⚞^. .^⚟</span>
+      </div>
+
+      <p class="drag-instruction">
+        Arrange your stickers by dragging and dropping!
+      </p>
+
+      <!-- DRAG AND DROP GRID -->
+      <div
+        class="sticker-grid"
+        cdkDropList
+        cdkDropListOrientation="mixed"
+        [cdkDropListData]="stickers"
+        (cdkDropListDropped)="drop($event)"
+      >
+
+        <div
+          class="sticker-slot"
+          *ngFor="let sticker of stickers"
+          cdkDrag
+          [cdkDragDisabled]="!ownedStickers.includes(sticker.id)"
+          [class.empty-slot]="!ownedStickers.includes(sticker.id)"
+        >
+
+          <!-- PURCHASED STICKER -->
+          <ng-container
+            *ngIf="ownedStickers.includes(sticker.id); else emptySticker"
+          >
+
+            <img
+              [src]="sticker.image"
+              [alt]="sticker.name"
+            >
+
+            <span class="sticker-name">
+              {{ sticker.name }}
+            </span>
+
+            <div class="drag-preview" *cdkDragPreview>
+              <img [src]="sticker.image" [alt]="sticker.name">
+            </div>
+
+          </ng-container>
+
+          <!-- EMPTY STICKER SPACE -->
+          <ng-template #emptySticker>
+            <div class="empty-placeholder">
+              <span>♡</span>
+              <small>Not collected</small>
+            </div>
+          </ng-template>
+
+        </div>
+
+      </div>
+
+      <div class="book-footer">
+        Collect them all!!!
+      </div>
+
+    </div>
+
+    <!-- EMPTY COLLECTION MESSAGE -->
+    <div class="empty-message" *ngIf="myStickers.length === 0">
+
+      <span>૮꒰ ˶• ༝ •˶꒱ა</span>
+      <h2>Buy your first sticker!</h2>
+    </div>
+
+  </div>
+
 </ion-content>

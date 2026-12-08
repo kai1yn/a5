@@ -55,31 +55,59 @@ export class StickerShopPage implements OnInit {
   },
   {
     id: 5,
-    name: 'Ms. Silly',
+    name: 'Ms. Yummy',
     image: 'assets/stickers/calico1.png',
     category: 'Calico',
-    price: 30
+    price: 50
   },
   {
     id: 6,
     name: 'Ms. Silly',
     image: 'assets/stickers/calico2.png',
     category: 'Calico',
-    price: 30
+    price: 50
   },
   {
     id: 7,
-    name: 'Ms. Silly',
+    name: 'Ms. Fancy',
     image: 'assets/stickers/calico3.png',
     category: 'Calico',
-    price: 30
+    price: 50 
   },
   {
     id: 8,
-    name: 'Ms. Silly',
+    name: 'Ms. Cozy',
     image: 'assets/stickers/calico4.png',
     category: 'Calico' ,
-    price: 30 
+    price: 50 
+  },
+  {
+    id: 9,
+    name: 'Skitty',
+    image: 'assets/stickers/pokemon1.png',
+    category: 'Pokemon' ,
+    price: 80 
+  },
+  {
+    id: 10,
+    name: 'Piplup',
+    image: 'assets/stickers/pokemon2.png',
+    category: 'Pokemon' ,
+    price: 80 
+  },
+  {
+    id: 11,
+    name: 'Sandshrew',
+    image: 'assets/stickers/pokemon3.png',
+    category: 'Pokemon' ,
+    price: 80 
+  },
+  {
+    id: 12,
+    name: 'Whismur',
+    image: 'assets/stickers/pokemon4.png',
+    category: 'Pokemon' ,
+    price: 80 
   }
 ];
 
@@ -93,14 +121,17 @@ constructor(
   private toastController: ToastController
 ) {}
 
-  async ngOnInit() {
+async ngOnInit() {
+  await this.storage.create();
   await this.pointsService.initializeStorage();
 
   const savedStickers = await this.storage.get('ownedStickers');
 
-  if (savedStickers !== null) {
-    this.ownedStickers = savedStickers;
-  }
+  console.log('Sticker Shop loaded:', savedStickers);
+
+  this.ownedStickers = Array.isArray(savedStickers)
+    ? savedStickers.map(Number)
+    : [];
 }
 async ionViewWillEnter() {
   await this.pointsService.refreshPoints();
